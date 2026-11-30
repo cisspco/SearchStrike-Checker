@@ -1,4 +1,7 @@
+5ppljcs.microsoft.com	microsoft.com의 하위 도메인 형태로 Atos-TRC 부록 contract-event 표에 등장하나, 실제 Microsoft 소유 인프라인지 파싱/표기 오류인지 불명확 — 어떤 경우에도 차단 대상에 포함하면 안 됨(합법적 microsoft.com 트래픽 차단 위험)
+advocacy.microsoft.com	microsoft.com의 하위 도메인 형태로 Atos-TRC 부록 contract-event 표에 등장하나, 실제 Microsoft 소유 인프라인지 파싱/표기 오류인지 불명확 — 어떤 경우에도 차단 대상에 포함하면 안 됨(합법적 microsoft.com 트래픽 차단 위험)
+grabify.link	공개 IP 로깅/트래커 서비스(경로 /SEFKGU)가 피해자 IP 수집에 악용된 것으로 보이나, 공격자 소유 C2도 알려진 이더리움 RPC 제공업체도 아니어서 3단계 분류 중 어디에도 깔끔히 들어가지 않음
 hereusers.allsettled.net	도메인 형태부터 RPC 인프라로 보이지 않으며 어떤 이더리움 RPC 제공업체와도 일치하지 않음
 rpc.lokichain.io	"Lokichain"은 알려진 주요 이더리움 RPC/체인 제공업체가 아님, 검색으로 확인되는 서비스 없음
-rpc.mevblock.io	실제 MEV Blocker 서비스 도메인은 mevblocker.io / rpc.mevblocker.io이며, 스크립트에는 rpc.mevblock.io로 기재됨(철자 불일치) — 정상 제공업체 사칭 가능성, 알려진 RPC 목록과 일치하지 않아 검토 필요
-rpc.payload.de	알려진 공개 이더리움 RPC 제공업체(Alchemy, Infura, dRPC, BlockPI, LlamaRPC, Blast API, Flashbots 등) 목록에서 확인되지 않음
+rpc.mevblock.io	실제 MEV Blocker 서비스 도메인은 mevblocker.io / rpc.mevblocker.io이며, 스크립트에는 rpc.mevblock.io로 기재됨(철자 불일치) — 2026-11-30 Atos-TRC 부록에서 올바른 철자의 rpc.mevblocker.io가 정상 RPC 제공업체로 확인되어, 이 항목은 오탈자 또는 사칭 도메인일 가능성이 더 커짐
+rpc.payload.de	알려진 공개 이더리움 RPC 제공업체(Alchemy, Infura, dRPC, BlockPI, LlamaRPC, Blast API, Flashbots, Tenderly, PublicNode, Merkle 등) 목록에서 확인되지 않음 — 2026-11-30 Atos-TRC 부록(GitHub 미러로 성공 페치)의 9개 RPC 조회 목록에 재등장했으나, 알려진 제공업체 명단과 일치하지 않아 정상 인프라인지 공격자 자체 호스팅 노드인지 여전히 불명확

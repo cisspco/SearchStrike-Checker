@@ -3,7 +3,49 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
-## 반영 대기 항목 없음
+## 반영 대기 항목 (2026-11-30 최초 발견)
+
+2026-11-30 Atos-TRC `EtherRAT-appendixes` 부록(atos.net 원문은 차단되었으나 GitHub 미러로 성공 페치)에서 아래 항목을 처음 확인했습니다. 사람이 수작업으로 `.ps1`에 반영해야 합니다.
+
+### `$IOC_C2Domains`에 추가 (43건, 최초 발견 2026-11-30)
+```
+9jaarenaxtra.com, aabstone.com, ahdaratlegalservices.com, ameenafshin.com,
+apparatus-contributions-understood-accommodation.trycloudflare.com,
+api-gateway-prod.com, api-gateway-softupdate.io, appstartlabs.com, bdstop.net,
+bermanlawrsk.com, cerumo.shop, chjunhao.com,
+dealing-economics-enrollment-firms.trycloudflare.com,
+depot-reunion-listings-targets.trycloudflare.com, dreambigworkharddomore.com,
+egyptinfo.shop, extended-king-tone-polar.trycloudflare.com, fastgamesltd.club,
+fluxnet.life, gateway001kir.com,
+imported-spread-amplifier-chemicals.trycloudflare.com, johnguava.com,
+lepaniermagic.com, logevents.club, luminer.work, mastluner.club,
+mbml-writer-info.info, microsoft-tools.com, millersteel.digital, mmdis-worls.com,
+mymexico.social, okhash.org, permission-resident-lots-ebooks.trycloudflare.com,
+peterson-assets-visible-secrets.trycloudflare.com, sistemablackatz.com, sjrhs.org,
+solidactivate.com, sslgateway001.com, terminal-labels-fan-witness.trycloudflare.com,
+tokio-sallys.net, twicegrand.com, waygatterol002.com, wpuadmin.shop
+```
+(기존 10개 시드 C2 도메인은 동일 부록에서 재확인되어 `iocs/domains.txt`에서 seed→verified로 승격됨, 배열 자체에는 이미 존재하므로 반영 불필요)
+
+### `$ETH_RPC_Hosts`에 추가 (6건, 최초 발견 2026-11-30)
+```
+eth-mainnet.public.blastapi.io, eth.drpc.org, eth.merkle.io,
+ethereum-rpc.publicnode.com, mainnet.gateway.tenderly.co, rpc.mevblocker.io
+```
+
+### 고엔트로피 페이로드 확장자 목록(`$exts`, 라인 141)에 추가 (최초 발견 2026-11-30)
+현재 `.xml`,`.bak`,`.cfg`,`.bin`,`.ini`만 검사합니다. Atos-TRC 부록 TTP 표는 동일 역할 페이로드 확장자로 `.dat`, `.tmp`도 명시합니다 — `$exts` 배열에 `'*.dat'`, `'*.tmp'` 추가 검토 필요.
+
+### 신규 호스트 아티팩트 (탐지 로직 추가 검토용, 최초 발견 2026-11-30)
+- 하드코딩된 로그 파일명 `svchost.log` (AppData/Temp 하위에서 생성) — 현재 스크립트에 해당 파일명 전용 체크 없음.
+- node.exe 바이너리가 무작위 확장자 없는 문자열로 리네임되어 드롭됨(기존 "무작위 6자리 디렉터리" 체크와는 별개 세부사항).
+
+### 위장 대상 도구명 감시 목록 — 해시 미확보, 배열 반영 불가 (최초 발견 2026-11-30)
+Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUtil/BgInfo/RDCMan) 외에 가짜 GitHub 저장소로 위장된 39개 추가 도구명을 나열하지만 SHA-256 해시는 제공하지 않아 `$IOC_Hashes`에 바로 반영할 수 없습니다(해시 없이는 배열 항목을 만들 수 없음). 향후 샘플/해시가 공개되면 우선 확인할 목록: Kusto Explorer, Windows ADK, AppLocker, Autologon, AzCopy, BarTender, Beyond Compare, Bitvise SSH Client, Autoruns, Process Monitor, Dameware, DebugView, Delprof2, LEAP Desktop, NSSM, FSLogix, ScreenConnect Client, IIS Crypto, KDiff3, Windows LAPS, PCmover, PaperPort, ProcDump, PRTG Network Monitor, PsTools, Profwiz, Process Explorer, HTTP Debugger, RSAT, SafeNet Authentication Client, SuperPuTTY, SecureCRT, Sysmon, RAMMap, TCPView, Tera Term, Disk2vhd, VMware Tools, Transwiz.
+
+---
+
+## 과거 실행 기록
 
 2026-08-31 기준: 최초 실행에서 수집된 모든 지표는 `.ps1`의 `$IOC_Hashes`, `$IOC_C2Domains`, `$ETH_RPC_Hosts` 배열에서 그대로 추출한 시드 데이터이며, 시드 이외의 신규 지표는 발견되지 않았습니다. 스크립트는 현재 최신 상태입니다.
 
@@ -152,5 +194,7 @@
 2026-11-23 기준: 이번 실행에서는 microsoft.com(SearchStrike 검색 결과 0건) 페치에만 성공했습니다. "Ethereum RPC blockchain C2" 검색에서 신규 URL 후보 2건(unit42.paloaltonetworks.com/web3-cloud-supply-chain-attacks/, unit42.paloaltonetworks.com/aeternum-blockchain-c2-analysis/)을 발견했으나 Aeternum은 기존에 이미 SearchStrike와 무관한 Polygon RPC 기반 별개 패밀리로 확인된 바 있어 미채택했습니다. 기존에 특정된 atos.net "EtherRAT Distribution: Spoofing Administrative Tools via GitHub Facades"(본 트래커 위장 도구 목록과 가장 근접한 제목)를 처음으로 직접 페치했으나 DNS 조회 실패(ENOTFOUND)로 여전히 차단되어 본문을 확인하지 못했습니다. malwarebytes.com(정확한 전체 URL로 재시도), unit42.paloaltonetworks.com(?p=187943), 한국 소스 4곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr)도 전부 DNS 조회 자체가 실패해 접근 불가했습니다(sk-shieldus.com, cyberone.kr은 페치 cap 8건 소진으로 미시도). `rpc.mevblock.io` 감시 항목 역시 여전히 미확정 상태입니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상도 여전히 없습니다.
 
 2026-11-24 기준: 이번 실행에서는 microsoft.com(SearchStrike 검색 결과 0건)과 cloud.google.com(/dprk-adopts-etherhiding) 페치에 성공했으나 후자는 SearchStrike/EtherRAT와 무관한 별개 캠페인(UNC5342/JADESNOW/INVISIBLEFERRET/BEAVERTAIL/CLEARFAKE/LUMASTEALER)으로 재확인되어 미채택했습니다. "Ethereum RPC blockchain C2" 검색에서 신규 후보로 www.elastic.co의 EtherHiding 탐지 룰 2건(macOS 블록체인 연결 룰, curl JSON-RPC 룰)을 처음 발견해 `rpc.mevblock.io` 등 검토 항목 검증을 시도했으나 DNS 조회 실패(ENOTFOUND)로 차단되었습니다. 기존 후보 atos.net, krcert.or.kr, boho.or.kr, asec.ahnlab.com도 전부 이번에도 DNS 조회 자체가 실패해 접근 불가했습니다(페치 cap 소진으로 igloo.co.kr/sk-shieldus.com은 미시도). `iocs/`에 신규 채택 지표가 없어 배열 반영 대상도 여전히 없습니다.
+
+2026-11-30 기준: 이번 실행은 atos.net "EtherRAT Distribution: Spoofing Administrative Tools via GitHub Facades"의 직접 페치는 여전히 DNS 조회 실패(ENOTFOUND)로 차단되었으나, 동일 저자(Atos-TRC)가 GitHub에 공개한 부록 저장소 `github.com/Atos-TRC/EtherRAT-appendixes` 페치에 처음으로 성공해 다수의 신규 지표를 확보했습니다(경과 40여 회 실행 만의 첫 원문 확보). 기존 10개 시드 C2 도메인이 해당 부록의 contract-event 표에 모두 재등장해 전부 verified로 승격되었고, 신규 attacker-C2 도메인 43건(trycloudflare.com 하위 임시 터널 8건 포함), 신규 공개 이더리움 RPC 호스트 6건(Tenderly, MEV Blocker 정상 철자, Blast API 보조 호스트, PublicNode, dRPC .org, Merkle)이 추가되었습니다. `rpc.mevblock.io`(스크립트 기존 오탈자 추정)와 `rpc.payload.de` 검토 항목은 이번에도 미확정이지만 근거가 보강되었습니다. 신규로 분류 불명 호스트 3건(advocacy.microsoft.com, 5ppljcs.microsoft.com, grabify.link)을 `needs-review`에 추가했습니다 — 특히 microsoft.com 하위 도메인 2건은 정상 Microsoft 인프라일 가능성을 배제할 수 없어 절대 차단 목록에 넣지 않았습니다. 부록은 위장 대상 도구명도 기존 8종 외 39종을 추가로 나열했으나 해시가 없어 `$IOC_Hashes` 반영은 보류했습니다(위 "반영 대기 항목" 절 참고). 한국 소스는 이번 실행에서 페치 cap(8건) 소진으로 시도하지 못했습니다.
 
 향후 실행에서 신규 검증/미검증 지표가 발견되면 여기에 배열명(`$IOC_Hashes` / `$IOC_C2Domains` / `$ETH_RPC_Hosts`)과 최초 발견일을 함께 기록합니다.

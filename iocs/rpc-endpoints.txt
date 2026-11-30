@@ -1,7 +1,13 @@
 # DO NOT BLOCK — legitimate public Ethereum RPC providers abused as a C2 channel; hunting signal only
 1rpc.io
+eth-mainnet.public.blastapi.io
+eth.drpc.org
 eth.llamarpc.com
+eth.merkle.io
+ethereum-rpc.publicnode.com
 mainnet.blockpi.network
+mainnet.gateway.tenderly.co
 rpc.blastapi.io
 rpc.drpc.io
 rpc.flashbots.net
+rpc.mevblocker.io
