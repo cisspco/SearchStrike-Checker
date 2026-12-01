@@ -45,13 +45,13 @@ Raw blocklist URL (for firewall/EDR ingestion):
 https://raw.githubusercontent.com/cisspco/SearchStrike-Checker/main/iocs/domains.txt
 ```
 
-## Current counts (as of 2026-11-30 UTC)
+## Current counts (as of 2026-12-01 UTC)
 
 | File | Count |
 |---|---|
 | C2 domains (`iocs/domains.txt`) | 53 |
-| Abused RPC endpoints (`iocs/rpc-endpoints.txt`) | 12 |
-| Needs review (`iocs/needs-review.txt`) | 7 |
+| Abused RPC endpoints (`iocs/rpc-endpoints.txt`) | 13 |
+| Needs review (`iocs/needs-review.txt`) | 6 |
 | File hashes (`iocs/sha256.txt`) | 11 |
 | Unverified domain candidates (`iocs/unverified-domains.txt`) | 0 |
 

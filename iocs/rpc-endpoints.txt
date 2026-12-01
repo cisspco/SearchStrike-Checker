@@ -11,3 +11,4 @@ rpc.blastapi.io
 rpc.drpc.io
 rpc.flashbots.net
 rpc.mevblocker.io
+rpc.payload.de
