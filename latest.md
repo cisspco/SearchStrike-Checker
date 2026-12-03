@@ -1,15 +1,15 @@
-# SearchStrike IOC Snapshot — 2026-12-02 UTC
+# SearchStrike IOC Snapshot — 2026-12-03 UTC
 
 ## 수집 상태
-- 페치 성공: microsoft.com/en-us/security/blog (검색 결과 0건), cloud.google.com/blog/topics/threat-intelligence/dprk-adopts-etherhiding (내용은 SearchStrike/EtherRAT와 무관, UNC5342/JADESNOW만 다룸)
-- 페치 차단: www.elastic.co (×2, EtherHiding 관련 Detection Rule 문서, 신규 시도 — ENOTFOUND), krcert.or.kr, www.boho.or.kr, asec.ahnlab.com, www.igloo.co.kr (전부 ENOTFOUND)
-- 한국 소스 접근 가능 여부: krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr 전부 이번 실행에서 DNS 조회 실패(ENOTFOUND)로 접근 불가. sk-shieldus.com은 페치 cap 소진으로 미시도(elastic.co 신규 시도로 대체).
+- 페치 성공: microsoft.com/en-us/security/blog (검색 결과 0건), cloud.google.com/blog/topics/threat-intelligence/dprk-adopts-etherhiding (내용은 SearchStrike/EtherRAT와 무관, UNC5342/JADESNOW만 다룸), github.com/Atos-TRC/EtherRAT-appendixes (재확인 — 기존 데이터와 일치, 신규 지표 없음)
+- 페치 차단: krcert.or.kr, www.boho.or.kr, asec.ahnlab.com, www.igloo.co.kr, www.sk-shieldus.com, www.elastic.co (EtherHiding Detection Rule 문서, 신규 시도) — 전부 ENOTFOUND
+- 한국 소스 접근 가능 여부: krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com 전부 이번 실행에서도 DNS 조회 실패(ENOTFOUND)로 접근 불가.
 - seed: 12 (해시 11 + RPC 1) / 검증: 65 (C2 53 + RPC 12) / 미검증: 0 / 검토 필요: 6
 
 ## 캠페인 개요
-SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 이번 실행에서는 변동 없음 — 전날(2026-12-01) 대비 캠페인 개요 동일.
+SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 이번 실행에서는 변동 없음 — 전날(2026-12-02) 대비 캠페인 개요 동일.
 
-**이번 실행 핵심 변화:** 신규 C2/해시/RPC 지표는 없습니다. WebSearch에서 Elastic의 EtherHiding 관련 Detection Rule 문서 2건(`command_and_control_potential_etherhiding_c2`, `potential-etherhiding-c2-via-curl-json-rpc-request`)을 신규 후보로 처음 특정했으나 `elastic.co` 페치가 전부 차단되어 SearchStrike/EtherRAT와의 구체적 연관(도메인/RPC/해시)을 확인하지 못했습니다. microsoft.com 검색(SearchStrike/EtherRAT)은 결과 0건이었고, cloud.google.com "DPRK adopts EtherHiding" 재페치는 성공했으나 여전히 SearchStrike/EtherRAT와 무관한 별개 캠페인(UNC5342/JADESNOW/INVISIBLEFERRET)으로 확인되어 미채택했습니다 — 이 페이지의 IOC(SHA256 2건, BSC 컨트랙트, 이더리움 트랜잭션 3건)는 전부 JADESNOW 소속으로 명시되어 있어 SearchStrike 지표로 채택하지 않습니다.
+**이번 실행 핵심 변화:** 신규 C2/해시/RPC 지표는 없습니다. `github.com/Atos-TRC/EtherRAT-appendixes`(2026-11-30 최초 확보한 부록 미러)를 재확인한 결과, 공개 RPC 엔드포인트 9건·contract-event 표 도메인 약 60건(본 트래커의 `domains.txt` 53건 + `needs-review`의 microsoft.com 하위 도메인 2건 포함) 등 기존에 이미 채택한 데이터와 일치했고 새로운 항목은 없었습니다. Elastic의 EtherHiding Detection Rule 문서(`command_and_control_potential_etherhiding_c2`)를 재시도했으나 이번에도 DNS 조회 실패로 차단되었습니다. microsoft.com 검색(SearchStrike/EtherRAT)은 결과 0건이었고, cloud.google.com "DPRK adopts EtherHiding" 재페치는 성공했으나 여전히 SearchStrike/EtherRAT와 무관한 별개 캠페인(UNC5342/JADESNOW/INVISIBLEFERRET, BSC 컨트랙트 `0x8eac3198dd72f3e07108c4c7cff43108ad48a71c`)으로 확인되어 미채택했습니다.
 
 ## 공격자 C2 도메인 (차단 대상) (53)
 전날과 동일 (신규 없음) — 전체 목록은 `iocs/domains.txt` 참고.
@@ -51,25 +51,24 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 - f88532089976d65463869a1ab5e8f050d8f3ee49501a5fa7883f80ac86b20a84 — RDCMan, 2026-03-10 — seed
 - fc9da1e9c12930f1c324b4dee5918033a644d090a96f69ff3669711d4219158b — IntuneWinAppUtil, 2026-03-10 — seed
 
-이번 실행에서 신규로 확보한 해시는 없음. (참고: cloud.google.com에서 재확인한 SHA256 2건은 JADESNOW 소속으로 명시되어 있어 SearchStrike와 무관 — 채택하지 않음)
+이번 실행에서 신규로 확보한 해시는 없음. Atos-TRC 부록 재확인에서도 SHA-256 해시는 제공되지 않았습니다(위장 대상 39개 도구명만 나열, 해시 미제공 — `SCRIPT-SYNC.md` 참고).
 
 ## 호스트 IOC · 행위
-전날과 동일 — 변동 없음. `%LOCALAPPDATA%\<무작위 6자리>\` 하위 node.exe 드롭, HKCU/HKLM Run 키/16진수 서브키 지속성, `msiexec → cmd.exe → node.exe` 체인, 고엔트로피 페이로드 확장자(`.xml/.bak/.cfg/.bin/.ini` + 미반영 `.dat/.tmp`), `eth_call`(함수 셀렉터 `0x7d434425`) 기반 EtherHiding C2. 상세는 `latest.md`(2026-12-01) 참고.
+전날과 동일 — 변동 없음. `%LOCALAPPDATA%\<무작위 6자리>\` 하위 node.exe 드롭, HKCU/HKLM Run 키/16진수 서브키 지속성, `msiexec → cmd.exe → node.exe` 체인, 고엔트로피 페이로드 확장자(`.xml/.bak/.cfg/.bin/.ini` + 미반영 `.dat/.tmp`), `eth_call`(함수 셀렉터 `0x7d434425`) 기반 EtherHiding C2.
 
 ## 이번 실행 변경사항
 - 신규 C2: 없음
 - 신규 해시: 없음
 - 승격(→검증): 없음
 - 분류 변경: 없음
-- 신규 보고서: Elastic EtherHiding Detection Rule 문서 2건을 신규 후보로 특정(미페치, elastic.co 차단)
+- 신규 보고서: 없음 (github.com/Atos-TRC/EtherRAT-appendixes 재확인은 기존 데이터와 일치 — 신규 아님)
 
 ## 스크립트 반영 필요 (수작업)
-2026-11-30 확보분이 아직 `SearchStrike-Checker.ps1`에 반영되지 않았습니다 (스크립트는 2026-10-05 이후 변경 없음):
+2026-11-30 확보분이 아직 `SearchStrike-Checker.ps1`에 반영되지 않았습니다 (스크립트는 2026-10-07 이후 변경 없음):
 - `$IOC_C2Domains`에 신규 도메인 43건 추가 (목록은 `SCRIPT-SYNC.md` 참고)
 - `$ETH_RPC_Hosts`에 신규 호스트 6건 추가 (eth-mainnet.public.blastapi.io, eth.drpc.org, eth.merkle.io, ethereum-rpc.publicnode.com, mainnet.gateway.tenderly.co, rpc.mevblocker.io)
 - 라인 141 `$exts` 배열에 `'*.dat'`, `'*.tmp'` 추가 검토
 - `svchost.log` 하드코딩 로그 파일명에 대한 전용 탐지 체크 추가 검토
-- `rpc.payload.de`는 이미 `$ETH_RPC_Hosts`(라인 31)에 포함되어 있어 스크립트 반영 불필요 — 트래커 내부 분류(버킷 이동)만 적용됨
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -133,7 +132,7 @@ wpuadmin.shop
 ## 출처
 - [DPRK adopts EtherHiding](https://cloud.google.com/blog/topics/threat-intelligence/dprk-adopts-etherhiding?hl=en) — 2025-10-16 — fetched (SearchStrike/EtherRAT와 무관한 별개 캠페인 UNC5342/JADESNOW로 재확인, 미채택)
 - Microsoft Security Blog 검색("SearchStrike EtherRAT") — fetched (관련 게시물 0건)
-- [Potential Etherhiding C2 via Blockchain Connection](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/command_and_control_potential_etherhiding_c2) — 날짜 불명 — blocked (ENOTFOUND, 신규 후보)
-- [Potential EtherHiding C2 via Curl JSON-RPC Request](https://www.elastic.co/guide/en/security/8.19/potential-etherhiding-c2-via-curl-json-rpc-request.html) — 날짜 불명 — blocked (ENOTFOUND, 신규 후보)
-- krcert.or.kr / boho.or.kr / asec.ahnlab.com / igloo.co.kr — blocked (ENOTFOUND)
+- [Atos-TRC/EtherRAT-appendixes](https://github.com/Atos-TRC/EtherRAT-appendixes) — fetched (재확인, 신규 지표 없음, 기존 데이터와 일치)
+- [Potential Etherhiding C2 via Blockchain Connection](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/command_and_control_potential_etherhiding_c2) — 날짜 불명 — blocked (ENOTFOUND)
+- krcert.or.kr / boho.or.kr / asec.ahnlab.com / igloo.co.kr / sk-shieldus.com — blocked (ENOTFOUND)
 - 기존 시드 11 SHA-256 해시, 53 C2 도메인, 12 RPC 호스트(2026-11-30 Atos-TRC 부록 경유 verified) — 이전 실행 기록 참고
