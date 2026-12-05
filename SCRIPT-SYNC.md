@@ -203,4 +203,6 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 
 2026-12-03 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `github.com/Atos-TRC/EtherRAT-appendixes`를 재확인했으나 공개 RPC 9건·도메인 약 60건 모두 기존에 이미 채택한 데이터와 일치해 신규 지표는 없었습니다. microsoft.com(관련 게시물 0건)과 cloud.google.com(/dprk-adopts-etherhiding, 무관한 별개 캠페인 UNC5342/JADESNOW로 재확인) 페치에 성공했습니다. www.elastic.co(EtherHiding Detection Rule), krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com 전부 이번에도 DNS 조회 실패(ENOTFOUND)로 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
 
+2026-12-05 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `atos.net`(EtherRAT-GitHub 사칭 배포 분석 원문, 신규 후보)을 처음 특정했으나 페치가 차단(ENOTFOUND)되었고, 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)과 www.elastic.co(EtherHiding Detection Rule) 재시도 역시 전부 ENOTFOUND로 접근 불가했습니다. 이번 실행에서는 microsoft.com/cloud.google.com 페치를 시도하지 않았습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
+
 향후 실행에서 신규 검증/미검증 지표가 발견되면 여기에 배열명(`$IOC_Hashes` / `$IOC_C2Domains` / `$ETH_RPC_Hosts`)과 최초 발견일을 함께 기록합니다.

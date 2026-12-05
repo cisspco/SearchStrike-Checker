@@ -1,15 +1,15 @@
-# SearchStrike IOC Snapshot — 2026-12-04 UTC
+# SearchStrike IOC Snapshot — 2026-12-05 UTC
 
 ## 수집 상태
 - 페치 성공: 없음
-- 페치 차단: unit42.paloaltonetworks.com/aeternum-blockchain-c2-analysis/ (신규 시도, Aeternum 블록체인 C2 분석 — SearchStrike와 무관한 별개 패밀리), vpncentral.com/?p=249464 (신규 시도, EtherRAT 위장 Tftpd64 설치파일 2차 보도), www.scworld.com/brief/more-sophisticated-etherrat-malware-variant-delivered-via-trojanized-installer (신규 시도), dev.to/ohmygod/etherrat-... (신규 시도), www.malwarebytes.com/blog/threat-intel/2026/06/inside-a-malicious-infrastructure-delivering-etherrat-phishing-pages-and-malicious-software (신규 시도), krcert.or.kr, asec.ahnlab.com, www.sk-shieldus.com — 전부 ENOTFOUND(샌드박스 아웃바운드 허용 목록 외 호스트)
-- 한국 소스 접근 가능 여부: krcert.or.kr, asec.ahnlab.com, sk-shieldus.com 이번 실행에서 재시도했으나 전부 ENOTFOUND로 접근 불가. (boho.or.kr, igloo.co.kr은 이번 실행 페치 한도(8건) 소진으로 재시도하지 못함 — 과거 실행에서는 동일하게 ENOTFOUND였음)
+- 페치 차단: atos.net/en/lp/cybershield/etherrat-distribution-spoofing-administrative-tools-via-github-facades (신규 시도, EtherRAT의 GitHub 사칭 배포 분석 원문), krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com (한국 소스 5곳 재시도), www.elastic.co/guide/.../potential-etherhiding-c2-via-curl-json-rpc-request.html (EtherHiding Detection Rule 재시도) — 전부 ENOTFOUND(샌드박스 아웃바운드 허용 목록 외 호스트)
+- 한국 소스 접근 가능 여부: krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com 이번 실행에서 전부 재시도했으나 전부 ENOTFOUND로 접근 불가
 - seed: 12 (해시 11 + RPC 1) / 검증: 65 (C2 53 + RPC 12) / 미검증: 0 / 검토 필요: 6
 
 ## 캠페인 개요
-SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 이번 실행에서는 변동 없음 — 전날(2026-12-03) 대비 캠페인 개요 동일.
+SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 이번 실행에서는 변동 없음 — 전날(2026-12-04) 대비 캠페인 개요 동일.
 
-**이번 실행 핵심 변화:** 신규 C2/해시/RPC 지표는 없습니다. WebSearch에서 새로운 2차 보도 후보 5건(unit42.paloaltonetworks.com의 "Aeternum" 블록체인 C2 분석, vpncentral.com의 EtherRAT/Tftpd64 기사, scworld.com 브리프, dev.to 기고문, malwarebytes.com 2026-06 분석)을 처음 특정했으나 전부 페치가 ENOTFOUND로 차단되어 본문을 확인하지 못했습니다. 검색 스니펫만으로는 SearchStrike에 특정되는 신규 도메인/해시/RPC 값이 드러나지 않아 `iocs/`에 채택할 근거가 없습니다. 참고로 Unit42의 "Aeternum"은 Polygon RPC + XWorm/XMRig를 쓰는 별개 패밀리로 스니펫상 SearchStrike/EtherRAT와는 무관해 보이며, 혼동 방지용 맥락으로만 기록합니다(IOC 미채택).
+**이번 실행 핵심 변화:** 신규 C2/해시/RPC 지표는 없습니다. WebSearch에서 신규 후보 1건(atos.net의 EtherRAT GitHub 사칭 배포 분석 원문 — 과거 실행에서 이미 `github.com/Atos-TRC/EtherRAT-appendixes` GitHub 미러를 통해 채택된 "Atos-TRC" 데이터의 원출처로 추정)을 처음 특정했으나 atos.net 자체 페치는 ENOTFOUND로 차단되어 본문을 확인하지 못했습니다. 기존에 채택된 Atos-TRC 부록 데이터(C2 53건, RPC 12건)와 내용이 겹칠 가능성이 높아 보이나, 원문을 직접 확인하지 못한 상태이므로 이번 실행에서는 신규 지표로 채택하지 않았습니다. 검색 스니펫만으로는 SearchStrike에 특정되는 신규 도메인/해시/RPC 값이 드러나지 않았습니다.
 
 ## 공격자 C2 도메인 (차단 대상) (53)
 전날과 동일 (신규 없음) — 전체 목록은 `iocs/domains.txt` 참고.
@@ -61,7 +61,7 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 - 신규 해시: 없음
 - 승격(→검증): 없음
 - 분류 변경: 없음
-- 신규 보고서: 없음 (신규 후보 5건 모두 페치 차단으로 본문 미확인, 채택 보류)
+- 신규 보고서: 없음 (신규 후보 atos.net 1건, 페치 차단으로 본문 미확인, 채택 보류)
 
 ## 스크립트 반영 필요 (수작업)
 2026-11-30 확보분이 아직 `SearchStrike-Checker.ps1`에 반영되지 않았습니다 (스크립트는 2026-10-07 이후 변경 없음):
@@ -130,10 +130,7 @@ wpuadmin.shop
 ```
 
 ## 출처
-- unit42.paloaltonetworks.com/aeternum-blockchain-c2-analysis/ — blocked (ENOTFOUND)
-- vpncentral.com/?p=249464 — blocked (ENOTFOUND)
-- www.scworld.com/brief/more-sophisticated-etherrat-malware-variant-delivered-via-trojanized-installer — blocked (ENOTFOUND)
-- dev.to/ohmygod/etherrat-how-north-korean-hackers-weaponized-ethereum-smart-contracts-into-an-unkillable-command-4pfl — blocked (ENOTFOUND)
-- www.malwarebytes.com/blog/threat-intel/2026/06/inside-a-malicious-infrastructure-delivering-etherrat-phishing-pages-and-malicious-software — blocked (ENOTFOUND)
-- krcert.or.kr / asec.ahnlab.com / www.sk-shieldus.com — blocked (ENOTFOUND)
+- atos.net/en/lp/cybershield/etherrat-distribution-spoofing-administrative-tools-via-github-facades — blocked (ENOTFOUND)
+- krcert.or.kr / boho.or.kr / asec.ahnlab.com / igloo.co.kr / sk-shieldus.com — blocked (ENOTFOUND)
+- www.elastic.co/guide/en/security/current/potential-etherhiding-c2-via-curl-json-rpc-request.html — blocked (ENOTFOUND)
 - 기존 시드 11 SHA-256 해시, 53 C2 도메인, 12 RPC 호스트(2026-11-30 Atos-TRC 부록 경유 verified) — 이전 실행 기록 참고
