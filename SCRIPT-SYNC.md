@@ -205,4 +205,6 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 
 2026-12-05 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `atos.net`(EtherRAT-GitHub 사칭 배포 분석 원문, 신규 후보)을 처음 특정했으나 페치가 차단(ENOTFOUND)되었고, 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)과 www.elastic.co(EtherHiding Detection Rule) 재시도 역시 전부 ENOTFOUND로 접근 불가했습니다. 이번 실행에서는 microsoft.com/cloud.google.com 페치를 시도하지 않았습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
 
+2026-12-06 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 malwarebytes.com의 전체 블로그 경로와 atos.net의 `lp/cybershield/...` 경로를 새 URL 형식으로 각각 처음 재시도했으나 둘 다 ENOTFOUND로 차단되었고, microsoft.com(검색 결과 0건)만 페치에 성공했습니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com) 전부 이번에도 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
+
 향후 실행에서 신규 검증/미검증 지표가 발견되면 여기에 배열명(`$IOC_Hashes` / `$IOC_C2Domains` / `$ETH_RPC_Hosts`)과 최초 발견일을 함께 기록합니다.
