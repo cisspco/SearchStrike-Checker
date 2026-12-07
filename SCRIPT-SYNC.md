@@ -27,11 +27,12 @@ tokio-sallys.net, twicegrand.com, waygatterol002.com, wpuadmin.shop
 ```
 (기존 10개 시드 C2 도메인은 동일 부록에서 재확인되어 `iocs/domains.txt`에서 seed→verified로 승격됨, 배열 자체에는 이미 존재하므로 반영 불필요)
 
-### `$ETH_RPC_Hosts`에 추가 (6건, 최초 발견 2026-11-30)
+### `$ETH_RPC_Hosts`에 추가 (7건 — 2026-12-07 재검증, 기존 6건 기재는 `1rpc.io` 누락으로 과소 집계였음)
 ```
-eth-mainnet.public.blastapi.io, eth.drpc.org, eth.merkle.io,
+1rpc.io, eth-mainnet.public.blastapi.io, eth.drpc.org, eth.merkle.io,
 ethereum-rpc.publicnode.com, mainnet.gateway.tenderly.co, rpc.mevblocker.io
 ```
+(`1rpc.io`는 `iocs/rpc-endpoints.txt`에 이미 verified로 등재되어 있었으나, 이전 집계에서 스크립트 `$ETH_RPC_Hosts`와의 대조에서 빠졌음을 2026-12-07 실행에서 발견하고 정정함)
 
 ### 고엔트로피 페이로드 확장자 목록(`$exts`, 라인 141)에 추가 (최초 발견 2026-11-30)
 현재 `.xml`,`.bak`,`.cfg`,`.bin`,`.ini`만 검사합니다. Atos-TRC 부록 TTP 표는 동일 역할 페이로드 확장자로 `.dat`, `.tmp`도 명시합니다 — `$exts` 배열에 `'*.dat'`, `'*.tmp'` 추가 검토 필요.
@@ -206,5 +207,7 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 2026-12-05 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `atos.net`(EtherRAT-GitHub 사칭 배포 분석 원문, 신규 후보)을 처음 특정했으나 페치가 차단(ENOTFOUND)되었고, 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)과 www.elastic.co(EtherHiding Detection Rule) 재시도 역시 전부 ENOTFOUND로 접근 불가했습니다. 이번 실행에서는 microsoft.com/cloud.google.com 페치를 시도하지 않았습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
 
 2026-12-06 기준: `SearchStrike-Checker.ps1`은 2026-10-07 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 6건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 malwarebytes.com의 전체 블로그 경로와 atos.net의 `lp/cybershield/...` 경로를 새 URL 형식으로 각각 처음 재시도했으나 둘 다 ENOTFOUND로 차단되었고, microsoft.com(검색 결과 0건)만 페치에 성공했습니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com) 전부 이번에도 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
+
+2026-12-07 기준: `SearchStrike-Checker.ps1`을 직접 대조한 결과(라인 24-34) $IOC_C2Domains 10건·$ETH_RPC_Hosts 9건 그대로이며, 2026-10-11 커밋 이후 변경이 없습니다. 2026-11-30 확보분 중 신규 C2 43건과 `$exts`/`svchost.log` 검토 항목은 여전히 반영 대기이며, RPC 호스트 쪽은 위 표와 같이 `1rpc.io` 1건이 과거 집계에서 빠져 있었음을 발견해 6건→7건으로 정정했습니다(총 누락 7건: `1rpc.io`, `eth-mainnet.public.blastapi.io`, `eth.drpc.org`, `eth.merkle.io`, `ethereum-rpc.publicnode.com`, `mainnet.gateway.tenderly.co`, `rpc.mevblocker.io`). 이번 실행에서는 microsoft.com(검색 결과 0건)과 cloud.google.com(CORNFLAKE.V3 분석 — SearchStrike/EtherRAT와 무관한 별개 캠페인으로 확인, 미채택)만 페치에 성공했습니다. unit42.paloaltonetworks.com(Aeternum 블록체인 C2 분석, 신규 후보로 처음 시도)과 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)은 전부 ENOTFOUND로 접근 불가했습니다. `iocs/`에 신규 채택 지표는 없습니다.
 
 향후 실행에서 신규 검증/미검증 지표가 발견되면 여기에 배열명(`$IOC_Hashes` / `$IOC_C2Domains` / `$ETH_RPC_Hosts`)과 최초 발견일을 함께 기록합니다.
