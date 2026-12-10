@@ -3,6 +3,17 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 (2026-12-10 최초 발견)
+
+`github.com/Atos-TRC/EtherRAT-appendixes` 재페치에서 "Domains found in EtherRAT contract events" 표에 IP 주소 5건이 도메인과 함께 수록되어 있음을 처음 확인했습니다(과거 여러 실행에서 "C2 도메인 44건 — IP 기반 5건 포함"이라고 서술은 했으나 `iocs/` 파일이나 스크립트에는 실제로 반영된 적이 없었습니다 — grep으로 확인). `iocs/domains.txt`에는 이번에 추가했으나, **`SearchStrike-Checker.ps1`에는 IP 기반 C2를 검사하는 배열/로직이 아예 없습니다** (`$IOC_C2Domains`는 도메인명 문자열만 검사, `$ETH_RPC_Hosts`도 호스트명만 대상). 사람이 수작업으로 반영 필요:
+
+### 신규 IP 기반 C2 (5건, 최초 발견 2026-12-10) — 검사 로직 자체가 없음
+```
+91.215.85.42 (포트 3000으로 관찰됨), 91.221.190.12, 135.125.255.55,
+173.249.8.102, 193.233.126.94
+```
+스크립트에 `$IOC_C2IPs` 배열과 네트워크 연결(활성 TCP 연결의 원격 주소) 대조 로직을 신규로 추가하는 것을 검토해야 합니다 — 기존 `$IOC_C2Domains` 순회 로직(라인 302, 325, 368 부근)과는 별개의 체크가 필요합니다.
+
 ## 반영 대기 항목 (2026-11-30 최초 발견)
 
 2026-11-30 Atos-TRC `EtherRAT-appendixes` 부록(atos.net 원문은 차단되었으나 GitHub 미러로 성공 페치)에서 아래 항목을 처음 확인했습니다. 사람이 수작업으로 `.ps1`에 반영해야 합니다.
@@ -213,5 +224,7 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 2026-12-08 기준: `SearchStrike-Checker.ps1`은 2026-10-11 커밋 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 7건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 신규 후보 URL 2건(www.elastic.co "Potential EtherHiding C2 via Curl JSON-RPC Request" 탐지 룰 페이지, dev.to "EtherRAT: How North Korean Hackers Weaponized Ethereum Smart Contracts")을 처음 특정했으나 둘 다 ENOTFOUND로 차단되어 본문을 확인하지 못했습니다. microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 최신 글 목록 — 관련 게시물 없음) 페치에는 성공했습니다. 한국 소스 4곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, sk-shieldus.com)은 전부 이번에도 ENOTFOUND로 접근 불가했습니다(페치 cap 소진으로 igloo.co.kr/cyberone.kr 미시도). `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
 
 2026-12-09 기준: `SearchStrike-Checker.ps1`은 2026-10-11 커밋 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 7건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 전체 지표를 다시 대조했으나 기존에 이미 채택한 데이터와 전부 일치해 신규 지표는 없었습니다. microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 최신 글 목록 — 관련 게시물 없음) 페치에는 성공했습니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com) 전부 이번에도 ENOTFOUND로 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 배열 반영 대상에 변화가 없습니다.
+
+2026-12-10 기준: `SearchStrike-Checker.ps1`은 2026-10-11 커밋 이후 변경되지 않아, 2026-11-30 확보분(신규 C2 43건, 신규 RPC 호스트 7건, `$exts`에 `.dat`/`.tmp` 추가 검토, `svchost.log` 탐지 검토)이 여전히 반영 대기 상태입니다. 이번 실행에서는 `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 "Domains found in EtherRAT contract events" 표를 다시 살펴본 결과, 과거 여러 실행의 서술("IP 기반 5건 포함")에도 불구하고 실제로는 `iocs/`나 스크립트에 전혀 반영되지 않았던 IP 주소 5건(91.215.85.42, 91.221.190.12, 135.125.255.55, 173.249.8.102, 193.233.126.94)을 발견해 `iocs/domains.txt`에 처음 추가했습니다. 스크립트에는 이를 검사할 IP 기반 로직이 전혀 없어 신규 반영 항목으로 위에 기록했습니다. 그 외 도메인 53건·RPC 호스트 9건은 기존 데이터와 전부 일치했고, `rpc.payload.de`는 이번 재페치로 재확인되어 미검증 표기를 해제했습니다(분류 변경 아님, 신뢰도 승격). microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 최신 글 목록 — 관련 게시물 없음) 페치에는 성공했습니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com) 전부 이번에도 ENOTFOUND로 접근 불가했습니다.
 
 향후 실행에서 신규 검증/미검증 지표가 발견되면 여기에 배열명(`$IOC_Hashes` / `$IOC_C2Domains` / `$ETH_RPC_Hosts`)과 최초 발견일을 함께 기록합니다.
