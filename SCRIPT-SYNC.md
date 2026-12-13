@@ -59,6 +59,8 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 
 ## 과거 실행 기록
 
+2026-12-13 기준: 이번 실행에서는 `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치하여 도메인 53건·IP 5건·RPC 호스트 9건을 재확인했으나 전부 기존 `iocs/` 데이터와 일치해 신규 항목이 없었습니다. microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 목록 — SearchStrike/EtherRAT 무관) 페치에는 성공했으나 관련 게시물이 없었습니다. "Ethereum RPC blockchain C2" 검색에서 atos.net 원문의 직접 URL을 처음 특정했으나 페치가 ENOTFOUND로 차단되어 본문을 확인하지 못했습니다. 한국 소스는 igloo.co.kr 1곳만 시도(cap 소진)했고 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 스크립트 반영 대상도 2026-12-10 기준과 동일합니다(IP 기반 C2 5건 검사 로직 부재, `$IOC_C2Domains` 43건, `$ETH_RPC_Hosts` 7건, `$exts`에 `.dat`/`.tmp`, `svchost.log` 탐지 — 전부 위 항목 참고).
+
 2026-08-31 기준: 최초 실행에서 수집된 모든 지표는 `.ps1`의 `$IOC_Hashes`, `$IOC_C2Domains`, `$ETH_RPC_Hosts` 배열에서 그대로 추출한 시드 데이터이며, 시드 이외의 신규 지표는 발견되지 않았습니다. 스크립트는 현재 최신 상태입니다.
 
 2026-09-11 기준: `iocs/`에 신규로 채택된 지표가 없어 스크립트 반영 대상도 여전히 없습니다. (참고: GitHub `PJO2/tftpd64` 이슈 #46에서 발견한 가짜 Tftpd64 해시 6건은 SearchStrike와의 연관이 확인되지 않아 `iocs/`에도 채택하지 않았으므로 이 목록에도 포함하지 않음 — 상세는 `snapshots/2026-09-11.md` 참고.)
