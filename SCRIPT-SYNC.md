@@ -3,6 +3,13 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 (2026-12-19 최초 발견)
+
+`github.com/Atos-TRC/EtherRAT-appendixes` 재페치에서 처음 확인한 명령줄 난독화 기법입니다: bitsadmin 및 tar 명령어가 빈 문자열로 분할되어 실행되며 키워드 기반 탐지를 우회합니다(MITRE T1027.010). 기존에 알려진 "Node.js 다운로드 URL을 7~8개 변수로 분할"(2026-11-30 확인)과는 별개의 디테일입니다.
+
+### 신규 호스트 아티팩트 (탐지 로직 추가 검토용, 최초 발견 2026-12-19)
+- bitsadmin/tar 명령어가 빈 문자열로 분할되어 실행되는 패턴 — 현재 스크립트에 해당 커맨드라인 탐지 체크 없음. 프로세스 커맨드라인 로깅(Sysmon Event ID 1 등)에서 `bitsadmin`/`tar` 토큰이 비정상적으로 분할된 문자열 연결 형태로 나타나는지 확인하는 로직 검토 필요.
+
 ## 반영 대기 항목 (2026-12-10 최초 발견)
 
 `github.com/Atos-TRC/EtherRAT-appendixes` 재페치에서 "Domains found in EtherRAT contract events" 표에 IP 주소 5건이 도메인과 함께 수록되어 있음을 처음 확인했습니다(과거 여러 실행에서 "C2 도메인 44건 — IP 기반 5건 포함"이라고 서술은 했으나 `iocs/` 파일이나 스크립트에는 실제로 반영된 적이 없었습니다 — grep으로 확인). `iocs/domains.txt`에는 이번에 추가했으나, **`SearchStrike-Checker.ps1`에는 IP 기반 C2를 검사하는 배열/로직이 아예 없습니다** (`$IOC_C2Domains`는 도메인명 문자열만 검사, `$ETH_RPC_Hosts`도 호스트명만 대상). 사람이 수작업으로 반영 필요:
@@ -58,6 +65,8 @@ Atos-TRC 부록은 기존 8종(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUt
 ---
 
 ## 과거 실행 기록
+
+2026-12-19 기준: `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 도메인 58건(IP 5건 포함)·RPC 호스트 9건을 기존 `iocs/` 데이터와 전수 대조했으며 전부 일치해 신규 IOC는 없었으나, 기존에 기록되지 않았던 TTP 세부사항 1건(bitsadmin/tar 명령어의 빈 문자열 분할을 통한 키워드 탐지 우회, T1027.010)을 처음 확인해 위 신규 항목으로 추가했습니다. microsoft.com(검색 결과 0건)과 cloud.google.com(UNC5342/JADESNOW·UNC5142/CLEARFAKE로 재확인, 무관)은 페치 성공. 신규 후보 esentire.com을 처음 시도했으나 ENOTFOUND로 차단. 한국 소스 4곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, sk-shieldus.com)도 전부 ENOTFOUND(igloo.co.kr은 cap 소진으로 미시도). IP 기반 C2 5건 검사 로직 부재, `$IOC_C2Domains` 43건, `$ETH_RPC_Hosts` 7건, `$exts`에 `.dat`/`.tmp` 등 기존 반영 대기 항목은 변동 없음.
 
 2026-12-13 기준: 이번 실행에서는 `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치하여 도메인 53건·IP 5건·RPC 호스트 9건을 재확인했으나 전부 기존 `iocs/` 데이터와 일치해 신규 항목이 없었습니다. microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 목록 — SearchStrike/EtherRAT 무관) 페치에는 성공했으나 관련 게시물이 없었습니다. "Ethereum RPC blockchain C2" 검색에서 atos.net 원문의 직접 URL을 처음 특정했으나 페치가 ENOTFOUND로 차단되어 본문을 확인하지 못했습니다. 한국 소스는 igloo.co.kr 1곳만 시도(cap 소진)했고 접근 불가했습니다. `iocs/`에 신규 채택 지표가 없어 스크립트 반영 대상도 2026-12-10 기준과 동일합니다(IP 기반 C2 5건 검사 로직 부재, `$IOC_C2Domains` 43건, `$ETH_RPC_Hosts` 7건, `$exts`에 `.dat`/`.tmp`, `svchost.log` 탐지 — 전부 위 항목 참고).
 
