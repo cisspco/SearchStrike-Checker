@@ -3,6 +3,10 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 재확인 (2026-12-21)
+
+`github.com/Atos-TRC/EtherRAT-appendixes` 재페치로 기존 `iocs/` 데이터와 전수 대조했으며 완전히 일치 — 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다(신규 확정 항목 없음). WebSearch에서 abuse.ch ThreatFox `js.ether_rat` 태그가 붙은 신규 후보 도메인 3건(ager-stp.org, brand-physics-aerial-companion.trycloudflare.com, rubysen.com)을 발견해 `iocs/unverified-domains.txt`에 추가했으나, ThreatFox 본사이트 및 이를 재정리한 서드파티 블로그 2곳이 전부 ENOTFOUND로 차단되어 미검증 상태입니다 — **검증 전까지는 스크립트 반영 대상 아님**. krcert.or.kr을 재시도했으나 역시 ENOTFOUND로, 한국 소스 5곳 전부 접근 불가라는 2026-12-20 결론이 유지됩니다.
+
 ## 반영 대기 항목 재확인 (2026-12-20)
 
 `github.com/Atos-TRC/EtherRAT-appendixes` 재페치로 도메인 53건 + IP 5건, RPC 9건, 지갑→컨트랙트 쌍 26건, 위장 GitHub 저장소 목록, TTP 전체를 기존 `iocs/` 데이터와 전수 대조했으며 완전히 일치 — 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다(신규 항목 없음). 이번 실행에서 새로 특정한 sysdig.com(2건)/malwarebytes.com/gbhackers.com/cybersecuritynews.com/dev.to 기사는 전부 ENOTFOUND로 차단되어 본문을 확인하지 못했으며, 작업 지시에 명시된 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, sk-shieldus.com, igloo.co.kr)도 전부 ENOTFOUND로 확인되어 이 샌드박스 네트워크 정책상 전부 접근 불가함이 확정되었습니다.
