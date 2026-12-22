@@ -1,15 +1,15 @@
-# SearchStrike IOC Snapshot — 2026-12-21 UTC
+# SearchStrike IOC Snapshot — 2026-12-22 UTC
 
 ## 수집 상태
-- 페치 성공: github.com/Atos-TRC/EtherRAT-appendixes (재확인 — 신규 IOC 없음, 전체 전수 diff 일치)
-- 페치 차단: threatfox.abuse.ch (browse 페이지 1건 + IOC 상세 페이지 3건, 전부 ENOTFOUND, 신규 시도), www.krcert.or.kr (ENOTFOUND, 재확인 — 전일 결과와 동일), davidgodwinpratt-com.pages.dev (ENOTFOUND, 신규 시도 — ThreatFox IOC 요약 블로그), cyberbivash.blogspot.com (ENOTFOUND, 신규 시도)
-- 한국 소스 접근 가능 여부: krcert.or.kr을 재시도했으나 이번에도 ENOTFOUND — 2026-12-20에 확정된 "한국 소스 5곳(krcert/boho/asec/igloo/sk-shieldus) 전부 접근 불가" 결론 유지. 나머지 4곳은 이번 실행에서 재시도하지 않음(반복 확인된 차단이라 페치 예산을 신규 리드에 집중).
-- seed: 12 (해시 11 + RPC 1) / 검증: 70 (C2 58 + RPC 12) / 미검증: 3 (신규) / 검토 필요: 6
+- 페치 성공: github.com/Atos-TRC/EtherRAT-appendixes (재확인 — 신규 IOC 없음, 전체 전수 diff 일치), microsoft.com/en-us/security/blog (검색 결과 0건), cloud.google.com/blog/topics/threat-intelligence (관련 게시물 없음)
+- 페치 차단: www.krcert.or.kr, www.boho.or.kr, asec.ahnlab.com, www.igloo.co.kr, www.sk-shieldus.com (전부 ENOTFOUND)
+- 한국 소스 접근 가능 여부: 이번 실행에서는 작업 지시대로 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가 — 이 샌드박스 네트워크 정책상 5곳 모두 장기간 접근 불가 상태가 이번에도 유지됨
+- seed: 12 (해시 11 + RPC 1) / 검증: 70 (C2 58 + RPC 12) / 미검증: 3 / 검토 필요: 6
 
 ## 캠페인 개요
-SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 캠페인 개요 자체는 전일(2026-12-20) 대비 동일합니다.
+SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 캠페인 개요 자체는 전일(2026-12-21) 대비 동일합니다.
 
-**이번 실행 핵심 변화:** 확정된 신규 C2/해시는 없으나, WebSearch에서 abuse.ch ThreatFox의 `js.ether_rat` 태그가 붙은 신규 후보 도메인 3건(rubysen.com, ager-stp.org, brand-physics-aerial-companion.trycloudflare.com — 스니펫 기준 최초 관측 2026-05-19)을 처음 발견했습니다. ThreatFox 본사이트(threatfox.abuse.ch)와 이를 재정리한 서드파티 블로그 2곳(davidgodwinpratt-com.pages.dev, cyberbivash.blogspot.com) 모두 이 샌드박스에서 ENOTFOUND로 차단되어 본문을 직접 확인하지 못했으므로, 이 3건은 ⚠️ 미검증 상태로 `iocs/unverified-domains.txt`에 신규 추가했습니다(기존에는 0건이었음). 같은 검색에서 나온 `practitioners-ons-boom-utc.trycloudflare.com`은 스니펫에 악성코드 태그가 표시되지 않아 EtherRAT/SearchStrike와의 연관성을 확인할 수 없으므로 이번 실행에서는 추가하지 않았습니다. 또한 "React2Shell (CVE-2025-55182)"이라는 CVE 번호가 검색에 노출되었으나, Sysdig가 명명한 "react2shell 임플란트"(EtherRAT의 페이로드 전달 메커니즘)와 동일한 것인지, 아니면 이름만 유사한 별개의 React 관련 취약점인지 소스 페치 차단으로 확인하지 못했습니다 — 확정되기 전까지는 IOC나 TTP로 추가하지 않고 메모만 남깁니다. `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 기존 데이터와 전수 대조했으며 완전히 일치해 신규 반영 항목은 없었습니다.
+**이번 실행 핵심 변화:** 확정된 신규 C2/해시/RPC 호스트는 없습니다. `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 도메인 58건(IP 5건 포함)·RPC 호스트 9건·위장 GitHub 저장소 41건·지갑/컨트랙트 26쌍·TTP 전체(MSI CustomAction Type 1250/시퀀스 4001, Node.js v18.17.0/v20.10.0, `eth_call` 셀렉터 `0x7d434425`, 60초 폴링, `svchost.log`, OBFuscator.io, bitsadmin/tar 빈 문자열 분할, PowerShell 화면 캡처 등)를 기존 `iocs/` 데이터와 전수 대조했으며 완전히 일치해 신규 반영 항목이 없었습니다. WebSearch 5건(한국어 "SearchStrike 마야" 쿼리 포함)도 기존에 이미 특정된 EtherRAT 2차 보도나 SearchStrike와 무관한 별개 패밀리(node.exe 악용 기타 캠페인 등)만 재확인되었고 신규 후보는 없었습니다. 전일 발견한 ThreatFox 기반 미검증 후보 3건(ager-stp.org 등)은 이번 실행에서는 재검증 소스를 새로 시도하지 않아 미검증 상태 그대로 유지됩니다.
 
 ## 공격자 C2 도메인 (차단 대상) (58)
 전체 목록은 `iocs/domains.txt` 참고. 이번 실행 신규: 없음.
@@ -21,7 +21,7 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 - eth.llamarpc[.]com — LlamaNodes
 - eth.merkle[.]io — Merkle
 - ethereum-rpc.publicnode[.]com — PublicNode
-- mainnet.blockpi.network — BlockPI
+- mainnet.blockpi[.]network — BlockPI
 - mainnet.gateway.tenderly[.]co — Tenderly Gateway
 - rpc.blastapi[.]io — Blast API
 - rpc.drpc[.]io — dRPC
@@ -54,7 +54,7 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 이번 실행에서 신규로 확보한 해시는 없음.
 
 ## 미검증 후보 도메인 (3) ⚠️ (미검증)
-- ager-stp[.]org — abuse.ch ThreatFox `js.ether_rat` 태그, 스니펫 기준 최초 관측 2026-05-19 — ThreatFox 본사이트 페치 차단으로 본문 미확인
+- ager-stp[.]org — abuse.ch ThreatFox `js.ether_rat` 태그, 스니펫 기준 최초 관측 2026-05-19 — ThreatFox 본사이트 페치 차단으로 본문 미확인 (2026-12-21 최초 발견, 이번 실행 변동 없음)
 - brand-physics-aerial-companion.trycloudflare[.]com — 위와 동일 출처/사유
 - rubysen[.]com — 위와 동일 출처/사유
 
@@ -68,8 +68,7 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 - 신규 해시: 없음
 - 승격(→검증): 없음
 - 분류 변경: 없음
-- 신규 미검증 후보: ager-stp.org, brand-physics-aerial-companion.trycloudflare.com, rubysen.com (ThreatFox 스니펫 기반, `iocs/unverified-domains.txt` 신규 생성)
-- 신규 보고서: 없음 (threatfox.abuse.ch 및 이를 재정리한 서드파티 블로그 2곳은 전부 ENOTFOUND로 차단되어 본문 미확인)
+- 신규 보고서: 없음
 
 ## 스크립트 반영 필요 (수작업)
 2026-11-30, 2026-12-10, 2026-12-19 확보분이 아직 `SearchStrike-Checker.ps1`에 반영되지 않았습니다 (스크립트는 2026-10-22 시드 커밋 이후 변경 없음). 상세 목록은 `SCRIPT-SYNC.md` 참고:
@@ -85,11 +84,11 @@ SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, Wi
 
 ### Domain blocklist (un-defanged, one per line — attacker C2 only)
 ```
-91.215.85.42
-91.221.190.12
 135.125.255.55
 173.249.8.102
 193.233.126.94
+91.215.85.42
+91.221.190.12
 9jaarenaxtra.com
 aabstone.com
 ahdaratlegalservices.com
@@ -146,12 +145,12 @@ wpuadmin.shop
 ```
 
 ## 출처
-- [Atos-TRC/EtherRAT-appendixes (GitHub)](https://github.com/Atos-TRC/EtherRAT-appendixes) — 2026-12-21 — fetched (전체 재확인, 신규 없음)
-- [ThreatFox — js.ether_rat browse](https://threatfox.abuse.ch/browse/malware/js.ether_rat/) — blocked (ENOTFOUND, 신규 시도)
-- [ThreatFox IOC 1781345](https://threatfox.abuse.ch/ioc/1781345/) — blocked (ENOTFOUND, 신규 시도)
-- [ThreatFox IOC 1749487](https://threatfox.abuse.ch/ioc/1749487/) — blocked (ENOTFOUND, 신규 시도)
-- [ThreatFox IOC 1774865](https://threatfox.abuse.ch/ioc/1774865/) — blocked (ENOTFOUND, 신규 시도)
-- davidgodwinpratt-com.pages.dev (ThreatFox js.ether_rat 요약 블로그) — blocked (ENOTFOUND, 신규 시도)
-- cyberbivash.blogspot.com (threat hunting playbook) — blocked (ENOTFOUND, 신규 시도)
-- www.krcert.or.kr — blocked (ENOTFOUND, 재확인 — 전일과 동일)
-- 기존 시드 11 SHA-256 해시, 53 C2 도메인 + IP 5건, RPC 호스트 13건 — 이전 실행 기록 참고
+- [Atos-TRC/EtherRAT-appendixes (GitHub)](https://github.com/Atos-TRC/EtherRAT-appendixes) — 2026-12-22 — fetched (전체 재확인, 신규 없음)
+- [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike+EtherRAT) — 2026-12-22 — fetched (관련 게시물 0건)
+- [Google Cloud Threat Intelligence 블로그](https://cloud.google.com/blog/topics/threat-intelligence) — 2026-12-22 — fetched (관련 게시물 없음)
+- www.krcert.or.kr — blocked (ENOTFOUND)
+- www.boho.or.kr — blocked (ENOTFOUND)
+- asec.ahnlab.com — blocked (ENOTFOUND)
+- www.igloo.co.kr — blocked (ENOTFOUND)
+- www.sk-shieldus.com — blocked (ENOTFOUND)
+- 기존 시드 11 SHA-256 해시, 53 C2 도메인 + IP 5건, RPC 호스트 13건, 미검증 도메인 3건(2026-12-21 최초 확보) — 이전 실행 기록 참고
