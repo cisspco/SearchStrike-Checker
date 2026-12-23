@@ -1,15 +1,15 @@
-# SearchStrike IOC Snapshot — 2026-12-22 UTC
+# SearchStrike IOC Snapshot — 2026-12-23 UTC
 
 ## 수집 상태
 - 페치 성공: github.com/Atos-TRC/EtherRAT-appendixes (재확인 — 신규 IOC 없음, 전체 전수 diff 일치), microsoft.com/en-us/security/blog (검색 결과 0건), cloud.google.com/blog/topics/threat-intelligence (관련 게시물 없음)
 - 페치 차단: www.krcert.or.kr, www.boho.or.kr, asec.ahnlab.com, www.igloo.co.kr, www.sk-shieldus.com (전부 ENOTFOUND)
-- 한국 소스 접근 가능 여부: 이번 실행에서는 작업 지시대로 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가 — 이 샌드박스 네트워크 정책상 5곳 모두 장기간 접근 불가 상태가 이번에도 유지됨
+- 한국 소스 접근 가능 여부: 이번 실행에서도 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가 — 이 샌드박스 네트워크 정책상 5곳 모두 장기간 접근 불가 상태가 이번에도 유지됨
 - seed: 12 (해시 11 + RPC 1) / 검증: 70 (C2 58 + RPC 12) / 미검증: 3 / 검토 필요: 6
 
 ## 캠페인 개요
-SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 캠페인 개요 자체는 전일(2026-12-21) 대비 동일합니다.
+SearchStrike(= 2차 보도 기준 EtherRAT으로 통칭)는 Tftpd64, Postman, WinDbg, PsExec, USMT, IntuneWinAppUtil, BgInfo, RDCMan을 비롯해 IT 관리자/개발자가 흔히 쓰는 정상 유틸리티를 위장한 트로이목마 설치파일로 시작되며, `%LOCALAPPDATA%` 하위의 무작위 6자리 디렉터리에 node.exe를 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트를 통해 블록체인 스마트컨트랙트에 숨겨진 주소를 `eth_call`로 조회하는 "EtherHiding" 기법을 사용합니다. 캠페인 개요 자체는 전일(2026-12-22) 대비 동일합니다.
 
-**이번 실행 핵심 변화:** 확정된 신규 C2/해시/RPC 호스트는 없습니다. `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 도메인 58건(IP 5건 포함)·RPC 호스트 9건·위장 GitHub 저장소 41건·지갑/컨트랙트 26쌍·TTP 전체(MSI CustomAction Type 1250/시퀀스 4001, Node.js v18.17.0/v20.10.0, `eth_call` 셀렉터 `0x7d434425`, 60초 폴링, `svchost.log`, OBFuscator.io, bitsadmin/tar 빈 문자열 분할, PowerShell 화면 캡처 등)를 기존 `iocs/` 데이터와 전수 대조했으며 완전히 일치해 신규 반영 항목이 없었습니다. WebSearch 5건(한국어 "SearchStrike 마야" 쿼리 포함)도 기존에 이미 특정된 EtherRAT 2차 보도나 SearchStrike와 무관한 별개 패밀리(node.exe 악용 기타 캠페인 등)만 재확인되었고 신규 후보는 없었습니다. 전일 발견한 ThreatFox 기반 미검증 후보 3건(ager-stp.org 등)은 이번 실행에서는 재검증 소스를 새로 시도하지 않아 미검증 상태 그대로 유지됩니다.
+**이번 실행 핵심 변화:** 확정된 신규 C2/해시/RPC 호스트는 없습니다. `github.com/Atos-TRC/EtherRAT-appendixes`를 재페치해 도메인(IP 5건 포함)·RPC 호스트 9건·위장 GitHub 저장소(기존 8종 포함 약 41건)·지갑/컨트랙트 26쌍을 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치해 신규 반영 항목이 없었습니다. WebSearch 5건(한국어 "SearchStrike 마야" 쿼리 포함) 모두 "SearchStrike"라는 명칭 자체를 다루는 1차 출처를 찾지 못했고, 대신 2차 보도에서 쓰이는 "EtherRAT" 명칭 관련 기존에 이미 확인된 보도(LevelBlue Tftpd64 변종, Malwarebytes, Atos, Unit42 Aeternum 등 무관 패밀리)만 재확인되었습니다 — SearchStrike와 명확히 연결되지 않는 자료는 채택하지 않았습니다. Microsoft Security Blog에서 "SearchStrike" 검색은 0건, Google Cloud Threat Intelligence 블로그 최신 11개 게시물도 SearchStrike/EtherRAT과 무관했습니다. 전일 발견한 ThreatFox 기반 미검증 후보 3건(ager-stp.org 등)은 이번 실행에서도 재검증 소스를 새로 확보하지 못해 미검증 상태 그대로 유지됩니다.
 
 ## 공격자 C2 도메인 (차단 대상) (58)
 전체 목록은 `iocs/domains.txt` 참고. 이번 실행 신규: 없음.
@@ -145,9 +145,9 @@ wpuadmin.shop
 ```
 
 ## 출처
-- [Atos-TRC/EtherRAT-appendixes (GitHub)](https://github.com/Atos-TRC/EtherRAT-appendixes) — 2026-12-22 — fetched (전체 재확인, 신규 없음)
-- [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike+EtherRAT) — 2026-12-22 — fetched (관련 게시물 0건)
-- [Google Cloud Threat Intelligence 블로그](https://cloud.google.com/blog/topics/threat-intelligence) — 2026-12-22 — fetched (관련 게시물 없음)
+- [Atos-TRC/EtherRAT-appendixes (GitHub)](https://github.com/Atos-TRC/EtherRAT-appendixes) — 2026-12-23 — fetched (전체 재확인, 신규 없음)
+- [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike) — 2026-12-23 — fetched (관련 게시물 0건)
+- [Google Cloud Threat Intelligence 블로그](https://cloud.google.com/blog/topics/threat-intelligence) — 2026-12-23 — fetched (관련 게시물 없음)
 - www.krcert.or.kr — blocked (ENOTFOUND)
 - www.boho.or.kr — blocked (ENOTFOUND)
 - asec.ahnlab.com — blocked (ENOTFOUND)
