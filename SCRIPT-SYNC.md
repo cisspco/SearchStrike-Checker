@@ -3,6 +3,10 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 재확인 (2026-12-26)
+
+`github.com/Atos-TRC/EtherRAT-appendixes` 재페치로 도메인(IP 5건 포함) 58건·RPC 호스트 9건·위장 GitHub 저장소 목록을 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치 — 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다(신규 확정 항목 없음). 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)과 atos.net을 재시도했으나 전부 ENOTFOUND로 접근 불가가 유지되었습니다(한국 소스는 2026-12-20부터 연속 7회 실행 모두 불가). WebSearch 중 microsoft.com 사이트 한정 검색에서 Microsoft의 React2Shell(CVE-2025-55182) 블로그(2025-12-15)를 신규 1차 출처로 발견했으나 EtherRAT 명칭만 언급할 뿐 구체적 IOC는 없어 스크립트 반영 대상이 아닙니다. 2026-12-21에 발견한 미검증 후보 3건(ager-stp.org, brand-physics-aerial-companion.trycloudflare.com, rubysen.com)은 이번 실행에서도 재검증 소스를 확보하지 못해 미검증 상태 그대로이며, 미검증인 동안에는 스크립트 반영 대상이 아닙니다.
+
 ## 반영 대기 항목 재확인 (2026-12-24)
 
 `github.com/Atos-TRC/EtherRAT-appendixes` 재페치로 도메인(IP 5건 포함) 58건·RPC 호스트 9건·위장 GitHub 저장소 42건(이번에 정확히 세어 확인 — 전일 "약 41건"은 근사치였을 뿐 신규 항목 아님)·지갑/컨트랙트 26쌍을 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치 — 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다(신규 확정 항목 없음). 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 작업 지시대로 전부 재시도했으나 전부 ENOTFOUND로 접근 불가가 유지되었습니다(2026-12-20부터 연속 5회 실행 모두 불가). WebSearch 5건에서도 "SearchStrike" 명칭을 직접 다루는 1차 출처는 여전히 확인되지 않았습니다. 2026-12-21에 발견한 미검증 후보 3건(ager-stp.org, brand-physics-aerial-companion.trycloudflare.com, rubysen.com)은 이번 실행에서도 재검증 소스를 확보하지 못해 미검증 상태 그대로이며, 미검증인 동안에는 스크립트 반영 대상이 아닙니다.
