@@ -3,6 +3,10 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 재확인 (2026-12-28)
+
+`github.com/Atos-TRC/EtherRAT-appendixes`를 `add_repo` + git 익명 clone으로 재페치했으며, 최신 커밋이 여전히 `5dc711a`(2026-04-16, 신규 커밋 없음)로 전일과 완전히 동일합니다 — CSV 5종의 라인 수(도메인 68·RPC 9·위장 GitHub 저장소 42·지갑/컨트랙트 26·TTP 전체)도 기존 `iocs/` 데이터와 일치해 신규 확정 항목은 없습니다. 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)과 atos.net을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가가 유지되었습니다 — 2026-12-20부터 연속 9회 실행 모두 한국 소스 접근 불가입니다. microsoft.com 블로그 검색(SearchStrike+EtherRAT, 결과 0건)과 cloud.google.com/blog/topics/threat-intelligence(관련 게시물 없음) 페치에는 성공했으나 관련 신규 보도는 없었습니다.
+
 ## 반영 대기 항목 재확인 (2026-12-27)
 
 `github.com/Atos-TRC/etherrat-appendixes`가 실제로 존재하는 공개 저장소임을 이번 실행에서 처음으로 `add_repo` + git 익명 clone으로 직접 확인했습니다(과거 실행의 WebFetch는 atos.net 원문과 이 저장소 모두에 대해 ENOTFOUND로 차단되어 왔으나, 저장소 자체는 공개 저장소라 git 프록시의 익명 clone 경로로 접근 가능함 — 과거 "GitHub 미러로 성공 페치" 기록은 이 경로를 가리킨 것으로 추정되며 이번에 재현해 신뢰도를 재확인함). 저장소의 CSV 5종(`domains.csv`, `eth_rpc_endpoints.csv`, `malicious_github_repos.csv`, `wallets_and_contracts.csv`, `ttps.csv`) 전부를 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치(저장소 마지막 커밋 2026-04-16, 신규 커밋 없음) — 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다(신규 확정 항목 없음). 위장 GitHub 저장소 도구명 39종은 2026-11-30 최초 발견 당시와 동일하게 재확인됨(해시 미확보로 배열 반영 불가 상태 유지). 한국 소스 3곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com)을 재시도했으나 전부 ENOTFOUND(igloo.co.kr, sk-shieldus.com은 cap 소진으로 미시도) — 2026-12-20부터 연속 8회 실행 모두 한국 소스 접근 불가가 유지됩니다. microsoft.com 신규 블로그(2026-03-03자, signed-malware-impersonating-workplace-apps-deploys-rmm-backdoors) 1건을 페치했으나 TrustConnect/ScreenConnect를 쓰는 전혀 다른 피싱 캠페인이라 미채택.
