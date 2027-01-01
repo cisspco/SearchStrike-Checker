@@ -3,6 +3,10 @@
 이 파일은 `iocs/` 트래커가 발견했지만 아직 `SearchStrike-Checker.ps1`에 반영되지 않은 지표를 누적 기록합니다.
 `SearchStrike-Checker.ps1` / `.bat` / `.md`는 이 트래커가 직접 수정하지 않습니다 — 아래 항목은 사람이 수작업으로 반영해야 합니다.
 
+## 반영 대기 항목 재확인 (2027-01-01)
+
+`github.com/Atos-TRC/EtherRAT-appendixes`를 익명 git clone으로 재페치했으며, 최신 커밋이 여전히 `5dc711a`(2026-04-16, 신규 커밋 없음)로 전일과 완전히 동일합니다 — CSV 5종(도메인 68행=62고유호스트, RPC 9행, 위장 GitHub 저장소 43행, 지갑/컨트랙트 27쌍, TTP 전체)을 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치해 신규 확정 항목은 없습니다. 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가가 유지되었습니다 — 2026-12-20부터 연속 13회 실행 모두 한국 소스 접근 불가입니다. microsoft.com 블로그 검색(SearchStrike, 결과 0건)과 cloud.google.com/blog/topics/threat-intelligence(최신 게시물 11건 전부 무관) 페치에는 성공했으나 관련 신규 보도는 없었습니다. WebSearch에서 Woodgnat(별개의 node.exe 남용 캠페인, C2 IP 94.156.114.250/178.16.55.232는 SearchStrike와 무관)과 Smargaft(BNB Smart Chain 기반 EtherHiding 변형, 별개 패밀리)를 신규로 관찰했으나 SearchStrike/EtherRAT과 연결 짓는 출처가 없어 채택하지 않았습니다. 참고로 저장소 원시 데이터에서 `mymexico.socia`(절단된 중복 레코드)를 관찰했으나 기존 `mymexico.social`과 동일 도메인의 기록 손상일 뿐 별개 호스트가 아니므로 채택하지 않았습니다.
+
 ## 반영 대기 항목 재확인 (2026-12-31)
 
 `github.com/Atos-TRC/EtherRAT-appendixes`를 익명 git clone으로 재페치했으며, 최신 커밋이 여전히 `5dc711a`(2026-04-16, 신규 커밋 없음)로 전일과 완전히 동일합니다 — CSV 5종(도메인 67행=62고유호스트, RPC 9행, 위장 GitHub 저장소 42행, 지갑/컨트랙트 26쌍, TTP 전체)을 기존 `iocs/` 데이터와 항목 단위로 전수 diff했으며 완전히 일치해 신규 확정 항목은 없습니다. 아래 항목들은 이번 실행에서도 반영 대기 상태가 유지됩니다. 한국 소스 5곳(krcert.or.kr, boho.or.kr, asec.ahnlab.com, igloo.co.kr, sk-shieldus.com)을 전부 재시도했으나 전부 ENOTFOUND로 접근 불가가 유지되었습니다 — 2026-12-20부터 연속 12회 실행 모두 한국 소스 접근 불가입니다. microsoft.com 블로그 검색(SearchStrike+EtherRAT, 결과 0건)과 cloud.google.com/blog/topics/threat-intelligence(최신 게시물 11건 전부 무관) 페치에는 성공했으나 관련 신규 보도는 없었습니다. 참고로 저장소 원시 데이터에서 `mymexico.socia`(절단된 중복 레코드)를 관찰했으나 기존 `mymexico.social`과 동일 도메인의 기록 손상일 뿐 별개 호스트가 아니므로 채택하지 않았습니다.

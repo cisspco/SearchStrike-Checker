@@ -1,14 +1,14 @@
-# SearchStrike IOC Snapshot — 2026-12-31 UTC
+# SearchStrike IOC Snapshot — 2027-01-01 UTC
 
 ## 수집 상태
-- 페치 성공: [microsoft.com 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike+EtherRAT) (결과 0건 — "Nothing found"), [cloud.google.com/blog/topics/threat-intelligence](https://cloud.google.com/blog/topics/threat-intelligence) (게시물 11건 표시, SearchStrike/EtherRAT 관련 없음)
+- 페치 성공: [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike) (결과 0건 — "Nothing found"), [cloud.google.com/blog/topics/threat-intelligence](https://cloud.google.com/blog/topics/threat-intelligence) (최신 게시물 11건 표시, SearchStrike/EtherRAT 관련 없음)
 - 페치 차단: krcert[.]or[.]kr, boho[.]or[.]kr, asec.ahnlab[.]com, igloo[.]co[.]kr, sk-shieldus[.]com (전부 ENOTFOUND)
-- 한국 소스 접근 가능 여부: 전부 불가 (krcert/boho/asec/igloo/sk-shieldus) — 2026-12-20부터 연속 12회 실행 모두 불가
-- `github.com/Atos-TRC/EtherRAT-appendixes` 저장소를 익명 git clone으로 재확인: 최신 커밋이 여전히 `5dc711a` (2026-04-16, 신규 커밋 없음). CSV 5종(도메인 67행=62고유호스트, RPC 9행, 위장 GitHub 저장소 42행, 지갑/컨트랙트 26쌍, TTP 전체)을 기존 `iocs/` 데이터(domains.txt 58건 + needs-review.txt 6건 = 64건 + 중복 호스트 "mymexico.socia" 1건[동일 도메인 mymexico.social의 절단된 중복 기록, 별개 호스트 아님])와 항목 단위로 전수 diff했으며 완전히 일치 — 신규 확정 항목 없음
+- 한국 소스 접근 가능 여부: 전부 불가 (krcert/boho/asec/igloo/sk-shieldus) — 2026-12-20부터 연속 13회 실행 모두 불가
+- `github.com/Atos-TRC/EtherRAT-appendixes` 저장소를 익명 git clone으로 재확인: 최신 커밋이 여전히 `5dc711a` (2026-04-16, 신규 커밋 없음). CSV 5종(도메인 68행=62고유호스트, RPC 9행, 위장 GitHub 저장소 43행, 지갑/컨트랙트 27쌍, TTP 전체)을 기존 `iocs/` 데이터(domains.txt 58건 + needs-review.txt 6건 = 64건 + 중복 호스트 "mymexico.socia" 1건[동일 도메인 mymexico.social의 절단된 중복 기록, 별개 호스트 아님])와 항목 단위로 전수 diff했으며 완전히 일치 — 신규 확정 항목 없음
 - seed: 11 / 검증: 다수(seed C2 10건 전원 2026-11-30 승격 완료) / 미검증: 3 / 검토 필요: 6
 
 ## 캠페인 개요
-변동 없음 — 전일(2026-12-30)과 동일. SearchStrike(= EtherRAT, Atos-TRC 명명)는 Node.js 기반 RAT로, 위장된 관리 도구 설치파일(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUtil/BgInfo/RDCMan 등 총 50종 — 해시 확보분은 8종뿐)을 통해 배포되며, `node.exe`를 `%LOCALAPPDATA%` 하위 무작위 6자리 디렉터리에 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트(Flashbots, LlamaRPC, drpc.org, Merkle, PublicNode, BlastAPI, 1rpc.io, Tenderly, MEV Blocker, Payload)를 통해 스마트컨트랙트에서 현재 C2 주소를 읽어오는 "EtherHiding" 기법을 사용합니다.
+변동 없음 — 전일(2026-12-31)과 동일. SearchStrike(= EtherRAT, Atos-TRC 명명)는 Node.js 기반 RAT로, 위장된 관리 도구 설치파일(Tftpd64/Postman/WinDbg/PsExec/USMT/IntuneWinAppUtil/BgInfo/RDCMan 등 총 50종 — 해시 확보분은 8종뿐)을 통해 배포되며, `node.exe`를 `%LOCALAPPDATA%` 하위 무작위 6자리 디렉터리에 드롭하고 HKCU/HKLM Run 키 및 16진수 이름의 레지스트리 서브키로 지속성을 확보합니다. C2는 공개 이더리움 RPC 엔드포인트(Flashbots, LlamaRPC, drpc.org, Merkle, PublicNode, BlastAPI, 1rpc.io, Tenderly, MEV Blocker, Payload)를 통해 스마트컨트랙트에서 현재 C2 주소를 읽어오는 "EtherHiding" 기법을 사용합니다.
 
 ## 공격자 C2 도메인 (차단 대상) (58)
 전체 목록은 `iocs/domains.txt` 참고(IP 5건 포함). 전일 대비 변동 없음. 예시:
@@ -54,7 +54,7 @@
 - 신규 해시: 없음
 - 승격(→검증): 없음
 - 분류 변경: 없음
-- 신규 보고서: 없음 — microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 최신 11건 — GTIG AI Threat Tracker, PLUME CASTLE, ARMORY CASTLE×2, COLD RELIC, LLMJacking, XCPE Botnet, ARTEX, Ephemeral Supply Chain Tampering, AI 취약점 동향, Citrix NetScaler 등 — 전부 SearchStrike/EtherRAT 무관) 페치는 성공했으나 관련 게시물 없음. WebSearch 5건(한국어 쿼리 포함)에서도 "SearchStrike"·"마야" 명칭을 직접 다루는 1차 출처는 여전히 검색되지 않았고, 기존에 이미 특정된 EtherRAT 2차 보도(vpncentral.com, scworld.com, malwarebytes.com, unit42.paloaltonetworks.com Aeternum, atos.net, dev.to, infosecurity-magazine.com, elastic.co, gbhackers.com)만 재확인되었습니다. 한국 소스 5곳 전부 ENOTFOUND로 2026-12-20부터 12회 연속 접근 불가 유지. `github.com/Atos-TRC/EtherRAT-appendixes`는 2026-04-16 커밋(`5dc711a`)에서 변동 없음 재확인(도메인 62고유호스트, RPC 9건, 위장 저장소 42건, 지갑/컨트랙트 26쌍, TTP 전체 전수 diff 완전 일치). 참고: 저장소 원시 데이터에 `mymexico.socia`(절단된 중복 레코드)가 관찰되었으나 `mymexico.social`과 동일 도메인의 기록 손상일 뿐 별개 호스트가 아니므로 신규 지표로 채택하지 않음.
+- 신규 보고서: 없음 — microsoft.com(검색 결과 0건)과 cloud.google.com(threat-intelligence 블로그 최신 11건 — GTIG AI Threat Tracker, PLUME CASTLE, ARMORY CASTLE×2, COLD RELIC, LLMJacking, XCPE Botnet, ARTEX, Ephemeral Supply Chain Tampering, AI 취약점 동향, Citrix NetScaler 등 — 전부 SearchStrike/EtherRAT 무관) 페치는 성공했으나 관련 게시물 없음. WebSearch 5건(한국어 쿼리 포함)에서도 "SearchStrike"·"마야" 명칭을 직접 다루는 1차 출처는 여전히 검색되지 않았고, 기존에 이미 특정된 EtherRAT 2차 보도(vpncentral.com, scworld.com, malwarebytes.com, unit42.paloaltonetworks.com Aeternum, atos.net, dev.to, infosecurity-magazine.com, elastic.co, gbhackers.com)만 재확인되었습니다. 신규로 관찰된 관련 없는 캠페인(컨텍스트, IOC 미채택): Woodgnat(node.exe 기반이나 별개 캠페인, C2 IP 94.156.114.250/178.16.55.232는 SearchStrike와 무관), Smargaft(BNB Smart Chain 기반 EtherHiding 변형, 별개 패밀리). 한국 소스 5곳 전부 ENOTFOUND로 2026-12-20부터 13회 연속 접근 불가 유지. `github.com/Atos-TRC/EtherRAT-appendixes`는 2026-04-16 커밋(`5dc711a`)에서 변동 없음 재확인(도메인 62고유호스트, RPC 9건, 위장 저장소 43건, 지갑/컨트랙트 27쌍, TTP 전체 전수 diff 완전 일치). 참고: 저장소 원시 데이터에 `mymexico.socia`(절단된 중복 레코드)가 관찰되었으나 `mymexico.social`과 동일 도메인의 기록 손상일 뿐 별개 호스트가 아니므로 신규 지표로 채택하지 않음.
 
 ## 스크립트 반영 필요 (수작업)
 `SCRIPT-SYNC.md` 참고 — 핵심 미반영 항목(변동 없음):
@@ -131,11 +131,11 @@ wpuadmin.shop
 
 ## 출처
 - [EtherRAT-appendixes (Atos-TRC GitHub)](https://github.com/Atos-TRC/EtherRAT-appendixes) — 2026-04-16 (커밋 5dc711a) — fetched (git clone, 변동 없음 재확인)
-- [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike+EtherRAT) — 2026-12-31 — fetched (관련 게시물 0건)
-- [Google Cloud Threat Intelligence Blog](https://cloud.google.com/blog/topics/threat-intelligence) — 2026-12-31 — fetched (관련 게시물 없음)
-- krcert.or.kr — 2026-12-31 — blocked (ENOTFOUND)
-- boho.or.kr — 2026-12-31 — blocked (ENOTFOUND)
-- asec.ahnlab.com — 2026-12-31 — blocked (ENOTFOUND)
-- igloo.co.kr — 2026-12-31 — blocked (ENOTFOUND)
-- sk-shieldus.com — 2026-12-31 — blocked (ENOTFOUND)
+- [Microsoft Security Blog 검색](https://www.microsoft.com/en-us/security/blog/?s=SearchStrike) — 2027-01-01 — fetched (관련 게시물 0건)
+- [Google Cloud Threat Intelligence Blog](https://cloud.google.com/blog/topics/threat-intelligence) — 2027-01-01 — fetched (관련 게시물 없음)
+- krcert.or.kr — 2027-01-01 — blocked (ENOTFOUND)
+- boho.or.kr — 2027-01-01 — blocked (ENOTFOUND)
+- asec.ahnlab.com — 2027-01-01 — blocked (ENOTFOUND)
+- igloo.co.kr — 2027-01-01 — blocked (ENOTFOUND)
+- sk-shieldus.com — 2027-01-01 — blocked (ENOTFOUND)
 - `SearchStrike-Checker.ps1` 하드코딩 배열 — 2026-08-31 — seed(.ps1)
